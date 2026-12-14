@@ -8,13 +8,11 @@ import pickChallengeShot from './assets/screenshots/pick_challenge_screen.webp';
 import scanObjectShot from './assets/screenshots/scan_object_screen.webp';
 import verifyShot from './assets/screenshots/verify_scan_object_screen.webp';
 import settingsShot from './assets/screenshots/settings_screen.webp';
+import { APP_DEMO_URL, iframeRef, listenDemoAppReady } from './demo';
 
 const shots = [overviewShot, newAlarmShot, pickChallengeShot, scanObjectShot, verifyShot, settingsShot];
 
 const releasesUrl = import.meta.env.VITE_RELEASES_URL ?? '#';
-const demoUrl = import.meta.env.VITE_DEMO_APP_URL;
-const demoOrigin = demoUrl ? new URL(demoUrl).origin : null;
-const demoReadyMessage = 'snapwake:ready';
 const kofiUrl = import.meta.env.VITE_KOFI_URL;
 const githubSponsorsUrl = import.meta.env.VITE_GITHUB_SPONSORS_URL;
 
@@ -89,11 +87,9 @@ function LangSwitcher({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => v
           aria-label={l.name}
           aria-pressed={lang === l.code}
           onClick={() => onChange(l.code)}
-          className={`px-2.5 py-1.5 transition ${
-            i > 0 ? 'border-l border-neutral-700' : ''
-          } ${
-            lang === l.code ? 'bg-brand text-neutral-950' : 'text-neutral-400 hover:text-neutral-100'
-          } ${i === 0 ? 'rounded-l-lg' : 'rounded-r-lg'}`}
+          className={`px-2.5 py-1.5 transition ${i > 0 ? 'border-l border-neutral-700' : ''
+            } ${lang === l.code ? 'bg-brand text-neutral-950' : 'text-neutral-400 hover:text-neutral-100'
+            } ${i === 0 ? 'rounded-l-lg' : 'rounded-r-lg'}`}
         >
           {l.label}
         </button>
@@ -120,21 +116,19 @@ export default function App() {
   }, [lang, t.hero.title]);
 
   useEffect(() => {
-    if (!demoUrl || demoFailed) return;
+    if (!APP_DEMO_URL || demoFailed) return;
     demoTimerRef.current = window.setTimeout(() => setDemoFailed(true), 10000);
     return () => window.clearTimeout(demoTimerRef.current);
-  }, [demoUrl, lang, demoFailed]);
+  }, [demoFailed]);
 
   useEffect(() => {
-    if (!demoUrl) return;
-    const onMessage = (event: MessageEvent) => {
-      if (event.origin !== demoOrigin || event.data !== demoReadyMessage) return;
-      window.clearTimeout(demoTimerRef.current);
-      setDemoFailed(false);
-    };
-    window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
-  }, [demoUrl]);
+    return listenDemoAppReady((ready) => {
+      if (ready) {
+        window.clearTimeout(demoTimerRef.current);
+        setDemoFailed(false);
+      }
+    });
+  });
 
   useEffect(() => {
     setDemoFailed(false);
@@ -191,7 +185,7 @@ export default function App() {
           </a>
           <div className="hidden items-center gap-8 text-sm text-neutral-400 md:flex">
             <a href="#features" className="transition hover:text-neutral-100">{t.nav.features}</a>
-            {demoUrl && <a href="#demo" className="transition hover:text-neutral-100">{t.demo.nav}</a>}
+            {APP_DEMO_URL && <a href="#demo" className="transition hover:text-neutral-100">{t.demo.nav}</a>}
             <a href="#download" className="transition hover:text-neutral-100">{t.nav.download}</a>
           </div>
           <div className="flex items-center gap-3">
@@ -225,7 +219,7 @@ export default function App() {
             <LinkButton href="#download" primary>
               {t.hero.cta}
             </LinkButton>
-            {demoUrl && <LinkButton href="#demo">{t.demo.title}</LinkButton>}
+            {APP_DEMO_URL && <LinkButton href="#demo">{t.demo.title}</LinkButton>}
             <a
               href="#features"
               className="text-sm font-semibold text-neutral-400 underline-offset-4 hover:text-neutral-100 hover:underline"
@@ -260,29 +254,29 @@ export default function App() {
             {t.features.items.map((f, i) => {
               const FeatureIcon = featureIcons[i];
               return (
-              <div
-                key={f.title}
-                className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6 transition hover:border-brand/40"
-              >
-                {FeatureIcon && (
-                  <FeatureIcon className="mb-4 h-6 w-6 text-brand" aria-hidden="true" />
-                )}
-                <h3 className="font-semibold">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-400">{f.body}</p>
-              </div>
+                <div
+                  key={f.title}
+                  className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6 transition hover:border-brand/40"
+                >
+                  {FeatureIcon && (
+                    <FeatureIcon className="mb-4 h-6 w-6 text-brand" aria-hidden="true" />
+                  )}
+                  <h3 className="font-semibold">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-400">{f.body}</p>
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {demoUrl && (
+      {APP_DEMO_URL && (
         <section id="demo" aria-labelledby="demo-title" className="scroll-mt-20 px-6 pb-12">
           <div className="mx-auto grid max-w-4xl items-center gap-8 rounded-3xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-8 md:grid-cols-[1fr_minmax(0,25rem)] md:gap-10">
             <div className="px-2 pt-4 text-center md:px-0 md:pt-0 md:text-left">
               <h2 id="demo-title" className="text-3xl font-bold tracking-tight sm:text-4xl">{t.demo.title}</h2>
               <p className="mt-4 text-neutral-400">{t.demo.body}</p>
-              <a href={demoUrl} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm font-semibold text-brand underline-offset-4 hover:underline">
+              <a href={APP_DEMO_URL} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm font-semibold text-brand underline-offset-4 hover:underline">
                 {t.demo.open}
               </a>
             </div>
@@ -290,13 +284,14 @@ export default function App() {
               {demoFailed ? (
                 <div className="flex h-[clamp(28rem,85svh,43rem)] flex-col items-center justify-center gap-4 px-6 text-center text-sm text-neutral-400">
                   <p>{t.demo.unavailable}</p>
-                  <a href={demoUrl} target="_blank" rel="noreferrer" className="font-semibold text-brand underline-offset-4 hover:underline">
+                  <a href={APP_DEMO_URL} target="_blank" rel="noreferrer" className="font-semibold text-brand underline-offset-4 hover:underline">
                     {t.demo.open}
                   </a>
                 </div>
               ) : (
                 <iframe
-                  src={`${demoUrl}${demoUrl.includes('?') ? '&' : '?'}lang=${lang}`}
+                  src={`${APP_DEMO_URL}${APP_DEMO_URL.includes('?') ? '&' : '?'}lang=${lang}`}
+                  ref={iframeRef}
                   title={t.demo.frameTitle}
                   loading="eager"
                   onError={() => setDemoFailed(true)}
@@ -309,40 +304,40 @@ export default function App() {
       )}
 
       {/* Screenshots */}
-      {(!demoUrl || demoFailed) && (
-      <section className="overflow-hidden px-6 py-6">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
-            {t.gallery.title}
-          </h2>
-        </div>
-        <div className="relative -mx-6 mt-7 overflow-hidden px-6 py-8">
-          <div
-            ref={trackRef}
-            className="relative flex w-max gap-6"
-            style={{
-              transform: `translateX(-${step * stepPx}px)`,
-              transition: instant ? 'none' : 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
-          >
-            {[...shots, ...shots].map((src, i) => (
-              <figure
-                key={`${src}-${i}`}
-                onMouseEnter={() => setPaused(true)}
-                onMouseLeave={() => setPaused(false)}
-                className="w-36 shrink-0 transition-transform duration-500 hover:scale-105 sm:w-44"
-              >
-                <PhoneScreenshot src={src} alt={t.gallery.items[i % shots.length]} />
-                <figcaption className="mt-3 min-h-8 text-center text-xs leading-relaxed text-neutral-500">
-                  {t.gallery.items[i % shots.length]}
-                </figcaption>
-              </figure>
-            ))}
+      {(!APP_DEMO_URL || demoFailed) && (
+        <section className="overflow-hidden px-6 py-6">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
+              {t.gallery.title}
+            </h2>
           </div>
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-neutral-950 to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-neutral-950 to-transparent" />
-        </div>
-      </section>
+          <div className="relative -mx-6 mt-7 overflow-hidden px-6 py-8">
+            <div
+              ref={trackRef}
+              className="relative flex w-max gap-6"
+              style={{
+                transform: `translateX(-${step * stepPx}px)`,
+                transition: instant ? 'none' : 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            >
+              {[...shots, ...shots].map((src, i) => (
+                <figure
+                  key={`${src}-${i}`}
+                  onMouseEnter={() => setPaused(true)}
+                  onMouseLeave={() => setPaused(false)}
+                  className="w-36 shrink-0 transition-transform duration-500 hover:scale-105 sm:w-44"
+                >
+                  <PhoneScreenshot src={src} alt={t.gallery.items[i % shots.length]} />
+                  <figcaption className="mt-3 min-h-8 text-center text-xs leading-relaxed text-neutral-500">
+                    {t.gallery.items[i % shots.length]}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-neutral-950 to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-neutral-950 to-transparent" />
+          </div>
+        </section>
       )}
 
       {/* Download */}

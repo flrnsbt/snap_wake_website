@@ -1,3 +1,5 @@
+import { updateDemoAppLocale } from "./demo";
+
 export type Lang = 'en' | 'fr';
 
 export const LANGS: { code: Lang; label: string; name: string }[] = [
@@ -182,8 +184,5 @@ export function applyLang(lang: Lang) {
   const url = new URL(window.location.href);
   url.searchParams.set('lang', lang);
   window.history.replaceState(null, '', url);
-  window.postMessage({
-    'type': 'snapwake:set-locale',
-    'languageCode': lang
-  }, import.meta.env.VITE_DEMO_APP_URL);
+  updateDemoAppLocale(lang);
 }
