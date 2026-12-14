@@ -36,16 +36,16 @@ const en = {
         body: 'Choose several challenges and set their order. The alarm keeps ringing until you complete them all.',
       },
       {
-        title: 'Emergency stop PIN',
-        body: 'Protect the emergency stop with an optional 4- to 8-digit PIN. The option becomes available after failed attempts or when the time allowed to scan runs out.',
+        title: 'Open source, free, and ad-free',
+        body: 'SnapWake is completely free and respects your privacy. The app runs on your device without ads, an account, or a server.',
       },
       {
         title: 'Sound and vibration',
         body: 'Choose a built-in ringtone or import and trim an audio file. Customize the vibration pattern and set the alarm volume to rise gradually.',
       },
       {
-        title: 'Alarm scheduling and privacy',
-        body: 'SnapWake uses exact alarms on Android and AlarmKit on iOS 26 and later. Scheduled alarms are restored after a restart. The app runs on your device without an account or a server.',
+        title: 'Alarm scheduling',
+        body: 'SnapWake uses exact alarms on Android and AlarmKit on iOS 26 and later. Scheduled alarms are restored after a restart.',
       },
     ],
   },
@@ -62,7 +62,7 @@ const en = {
   },
   download: {
     title: 'Get SnapWake',
-    subtitle: 'SnapWake is free for personal use.',
+    subtitle: 'SnapWake is completely free and has no ads.',
     androidSub: 'APK · choose a version for your device',
     iosSub: 'IPA · install manually (for example, with AltStore)',
     universal: 'Universal',
@@ -101,24 +101,24 @@ const fr: typeof en = {
         body: 'Photographiez un objet sous plusieurs angles pour l’enregistrer. Quand l’alarme sonne, présentez le même objet à la caméra. Votre téléphone reconnaît l’objet sans envoyer vos photos.',
       },
       {
-        title: 'Défis de calcul',
-        body: 'Un calcul est généré au hasard. Pour relever le défi, choisissez la bonne réponse parmi celles proposées.',
+        title: 'Calculs Mathématiques',
+        body: 'Un calcul est généré au hasard. Arrêtez l\'alarme en séléctionnant la bonne réponse parmi celles proposées.',
       },
       {
         title: 'Défis à enchaîner',
         body: 'Choisissez plusieurs défis et définissez leur ordre. La sonnerie continue jusqu’à ce que vous les ayez tous relevés.',
       },
       {
-        title: 'Code PIN pour l’arrêt d’urgence',
-        body: 'Vous pouvez protéger l’arrêt d’urgence par un code PIN de 4 à 8 chiffres. L’option apparaît après plusieurs tentatives infructueuses ou lorsque le délai de vérification de l’objet expire.',
+        title: 'Open source, gratuit et sans publicité',
+        body: 'SnapWake est entièrement gratuit et respecte votre vie privée. L’application fonctionne sur votre appareil, sans publicité, sans compte et sans serveur.',
       },
       {
         title: 'Sons et vibrations',
         body: 'Choisissez une sonnerie intégrée ou importez un fichier audio pour en sélectionner un extrait. Personnalisez les vibrations et faites monter progressivement le volume de la sonnerie.',
       },
       {
-        title: 'Programmation et confidentialité',
-        body: 'SnapWake programme les alarmes à l’heure exacte sur Android et utilise AlarmKit à partir d’iOS 26. Les alarmes programmées sont rétablies après un redémarrage. L’application fonctionne directement sur votre appareil, sans compte ni serveur.',
+        title: 'Programmation des alarmes',
+        body: 'SnapWake programme les alarmes à l’heure exacte sur Android et utilise AlarmKit à partir d’iOS 26. Les alarmes programmées sont rétablies après un redémarrage.',
       },
     ],
   },
@@ -135,7 +135,7 @@ const fr: typeof en = {
   },
   download: {
     title: 'Télécharger SnapWake',
-    subtitle: 'SnapWake est gratuit pour un usage personnel.',
+    subtitle: 'SnapWake est entièrement gratuit et sans publicité.',
     androidSub: 'APK · choisissez le fichier adapté à votre appareil',
     iosSub: 'IPA · installation manuelle (par exemple avec AltStore)',
     universal: 'Universel',

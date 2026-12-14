@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Apple, Calculator, Coffee, FolderGit2, Heart, KeyRound, ListOrdered, ScanLine, ShieldCheck, Smartphone, Volume2, type LucideIcon } from 'lucide-react';
+import { Apple, Calculator, CalendarClock, Coffee, FolderGit2, Heart, ListOrdered, ScanLine, ShieldCheck, Smartphone, Volume2, type LucideIcon } from 'lucide-react';
 import { LANGS, applyLang, detectLang, dicts, type Lang } from './i18n';
 import icon from './assets/icon.webp';
 import overviewShot from './assets/screenshots/overview_screen_no_alarms.webp';
@@ -36,7 +36,7 @@ const downloads: { label: string; subKey: 'androidSub' | 'iosSub'; href?: string
   },
 ];
 
-const featureIcons: LucideIcon[] = [ScanLine, Calculator, ListOrdered, KeyRound, Volume2, ShieldCheck];
+const featureIcons: LucideIcon[] = [ScanLine, Calculator, ListOrdered, ShieldCheck, Volume2, CalendarClock];
 
 function LinkButton({ href, children, primary }: { href: string; children: React.ReactNode; primary?: boolean }) {
   if (!href) return null;
