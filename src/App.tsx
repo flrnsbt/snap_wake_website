@@ -102,6 +102,7 @@ function LangSwitcher({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => v
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(detectLang);
+  const [demoFailed, setDemoFailed] = useState(false);
   const t = dicts[lang];
 
   const [step, setStep] = useState(0);
@@ -114,6 +115,15 @@ export default function App() {
     document.documentElement.lang = lang;
     document.title = `SnapWake — ${t.hero.title}`;
   }, [lang, t.hero.title]);
+
+  useEffect(() => {
+    if (!demoUrl) return;
+    let cancelled = false;
+    fetch(demoUrl, { mode: 'no-cors', cache: 'no-store' })
+      .then(() => { if (cancelled) setDemoFailed(false); })
+      .catch(() => { if (!cancelled) setDemoFailed(true); });
+    return () => { cancelled = true; };
+  }, [demoUrl]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -225,28 +235,6 @@ export default function App() {
         </div>
       </section>
 
-      {demoUrl && (
-        <section id="demo" aria-labelledby="demo-title" className="scroll-mt-20 px-6 pb-12">
-          <div className="mx-auto grid max-w-4xl items-center gap-8 rounded-3xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-8 md:grid-cols-[1fr_minmax(0,25rem)] md:gap-10">
-            <div className="px-2 pt-4 text-center md:px-0 md:pt-0 md:text-left">
-              <h2 id="demo-title" className="text-3xl font-bold tracking-tight sm:text-4xl">{t.demo.title}</h2>
-              <p className="mt-4 text-neutral-400">{t.demo.body}</p>
-              <a href={demoUrl} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm font-semibold text-brand underline-offset-4 hover:underline">
-                {t.demo.open}
-              </a>
-            </div>
-            <PhoneFrame className="mx-auto w-full max-w-[25rem]">
-              <iframe
-                src={demoUrl}
-                title={t.demo.frameTitle}
-                loading="eager"
-                className="block h-[clamp(28rem,85svh,43rem)] w-full border-0"
-              />
-            </PhoneFrame>
-          </div>
-        </section>
-      )}
-
       {/* Features */}
       <section id="features" className="px-6 py-8">
         <div className="mx-auto max-w-6xl">
@@ -273,7 +261,31 @@ export default function App() {
         </div>
       </section>
 
+      {demoUrl && (
+        <section id="demo" aria-labelledby="demo-title" className="scroll-mt-20 px-6 pb-12">
+          <div className="mx-auto grid max-w-4xl items-center gap-8 rounded-3xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-8 md:grid-cols-[1fr_minmax(0,25rem)] md:gap-10">
+            <div className="px-2 pt-4 text-center md:px-0 md:pt-0 md:text-left">
+              <h2 id="demo-title" className="text-3xl font-bold tracking-tight sm:text-4xl">{t.demo.title}</h2>
+              <p className="mt-4 text-neutral-400">{t.demo.body}</p>
+              <a href={demoUrl} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm font-semibold text-brand underline-offset-4 hover:underline">
+                {t.demo.open}
+              </a>
+            </div>
+            <PhoneFrame className="mx-auto w-full max-w-[25rem]">
+              <iframe
+                src={`${demoUrl}${demoUrl.includes('?') ? '&' : '?'}lang=${lang}`}
+                title={t.demo.frameTitle}
+                loading="eager"
+                onError={() => setDemoFailed(true)}
+                className="block h-[clamp(28rem,85svh,43rem)] w-full border-0"
+              />
+            </PhoneFrame>
+          </div>
+        </section>
+      )}
+
       {/* Screenshots */}
+      {(!demoUrl || demoFailed) && (
       <section className="overflow-hidden px-6 py-6">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
@@ -307,6 +319,7 @@ export default function App() {
           <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-neutral-950 to-transparent" />
         </div>
       </section>
+      )}
 
       {/* Download */}
       <section id="download" className="px-6 py-6">
