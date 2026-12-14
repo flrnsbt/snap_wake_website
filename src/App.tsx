@@ -72,6 +72,9 @@ function LangSwitcher({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => v
       {LANGS.map((l, i) => (
         <button
           key={l.code}
+          lang={l.code}
+          aria-label={l.name}
+          aria-pressed={lang === l.code}
           onClick={() => onChange(l.code)}
           className={`px-2.5 py-1.5 transition ${
             i > 0 ? 'border-l border-neutral-700' : ''
@@ -95,6 +98,11 @@ export default function App() {
   const [instant, setInstant] = useState(false);
   const [stepPx, setStepPx] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = `SnapWake — ${t.hero.title}`;
+  }, [lang, t.hero.title]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -142,7 +150,7 @@ export default function App() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-neutral-800/60 bg-neutral-950/80 backdrop-blur">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <a href="#" className="flex items-center gap-2 text-lg font-bold tracking-tight">
-            <img src={icon} alt="Brand logo" className="w-6" />
+            <img src={icon} alt="" className="w-6" />
             SnapWake
           </a>
           <div className="hidden items-center gap-8 text-sm text-neutral-400 md:flex">
@@ -190,13 +198,13 @@ export default function App() {
           <div className="relative mx-auto mt-16 flex max-w-md items-end justify-center">
             <PhoneFrame
               src={newAlarmShot}
-              alt="SnapWake new alarm screen"
+              alt={t.hero.alarmAlt}
               loading="eager"
               className="w-36 -rotate-6 sm:w-44"
             />
             <PhoneFrame
               src={verifyShot}
-              alt="SnapWake scan verification screen"
+              alt={t.hero.verificationAlt}
               loading="eager"
               className="z-10 -ml-8 w-40 rotate-3 sm:-ml-12 sm:w-52"
             />
@@ -295,7 +303,7 @@ export default function App() {
                         href={v.href}
                         className="text-neutral-500 underline-offset-2 hover:text-brand-light hover:underline"
                       >
-                        {v.label}
+                        {v.label === 'universal' ? t.download.universal : v.label}
                       </a>
                     ))}
                   </div>

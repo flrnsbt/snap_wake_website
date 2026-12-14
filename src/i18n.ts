@@ -1,8 +1,8 @@
 export type Lang = 'en' | 'fr';
 
-export const LANGS: { code: Lang; label: string }[] = [
-  { code: 'en', label: 'EN' },
-  { code: 'fr', label: 'FR' },
+export const LANGS: { code: Lang; label: string; name: string }[] = [
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'fr', label: 'FR', name: 'Français' },
 ];
 
 const en = {
@@ -12,63 +12,66 @@ const en = {
     getApp: 'Get the app',
   },
   hero: {
-    badge: 'Wake up. For real.',
-    title: "An alarm clock that won't let you snooze.",
-    subtitle: "SnapWake won't dismiss with a tap — scan a registered object, solve math problems, or chain challenges until you're really awake.",
+    badge: 'For mornings when getting up is hard',
+    title: 'The alarm that helps you get out of bed',
+    subtitle: 'Complete a challenge to stop your alarm. Hold a registered object up to the camera, solve a math problem, or complete several challenges in order.',
     cta: 'Download SnapWake',
     learnMore: 'See how it works →',
+    alarmAlt: 'SnapWake screen for setting a new alarm',
+    verificationAlt: 'SnapWake screen verifying an object with the camera',
   },
   features: {
-    title: "Built for people who can't wake up.",
+    title: 'Set up an alarm that works for you',
     items: [
       {
-        title: 'Scan challenges',
-        body: 'Register a real-world object from multiple angles, then prove it to the camera. Verified on-device with a quantized DINOv2 model — photos never leave your phone.',
+        title: 'Object recognition',
+        body: 'Photograph an object from several angles to register it. When the alarm rings, show the same object to the camera. Recognition happens on your device, so your photos stay on your phone.',
       },
       {
         title: 'Math challenges',
-        body: 'Randomized arithmetic problems with multiple-choice answers to keep your sleepy brain honest.',
+        body: 'Solve a randomly generated arithmetic problem by choosing the correct answer.',
       },
       {
-        title: 'Challenge chains',
-        body: 'Stack challenges in order — the alarm keeps ringing until every single one is completed.',
+        title: 'Challenge sequences',
+        body: 'Choose several challenges and set their order. The alarm keeps ringing until you complete them all.',
       },
       {
-        title: 'Safety PIN',
-        body: 'An optional 4–8 digit PIN protects the emergency cancel path, gated by failed attempts or scan time.',
+        title: 'Emergency stop PIN',
+        body: 'Protect the emergency stop with an optional 4- to 8-digit PIN. The option becomes available after failed attempts or when the time allowed to scan runs out.',
       },
       {
-        title: 'Sound & vibration',
-        body: 'Bundled ringtones, custom audio import with trimming, custom vibration patterns, and a gentle fade-in.',
+        title: 'Sound and vibration',
+        body: 'Choose a built-in ringtone or import and trim an audio file. Customize the vibration pattern and set the alarm volume to rise gradually.',
       },
       {
-        title: 'Reliable & private',
-        body: 'Exact alarms on Android, AlarmKit on iOS 26+, boot recovery, and a fully local-first design — no account, no backend.',
+        title: 'Alarm scheduling and privacy',
+        body: 'SnapWake uses exact alarms on Android and AlarmKit on iOS 26 and later. Scheduled alarms are restored after a restart. The app runs on your device without an account or a server.',
       },
     ],
   },
   gallery: {
     title: 'Inside the app',
     items: [
-      'Your alarms, at a glance',
-      'Build an alarm in seconds',
-      'Stack challenges in order',
-      'Register an object to prove',
-      'Verified on-device — private by design',
-      'Tweak sounds & vibrations',
+      'View your alarms',
+      'Set a new alarm',
+      'Choose a challenge',
+      'Register an object',
+      'Verify an object',
+      'Sound and vibration settings',
     ],
   },
   download: {
     title: 'Get SnapWake',
-    subtitle: 'Free for personal use. Download the latest release for your platform.',
-    androidSub: 'APK · pick your build',
-    iosSub: 'IPA · sideload / AltStore',
+    subtitle: 'SnapWake is free for personal use.',
+    androidSub: 'APK · choose a version for your device',
+    iosSub: 'IPA · install manually (for example, with AltStore)',
+    universal: 'Universal',
     cta: 'Download →',
     allReleases: 'View all releases on GitHub →',
   },
   footer: {
     rights: 'All rights reserved.',
-    releases: 'GitHub Releases',
+    releases: 'Releases on GitHub',
   },
 };
 
@@ -79,63 +82,66 @@ const fr: typeof en = {
     getApp: 'Télécharger l’app',
   },
   hero: {
-    badge: 'Réveillez-vous. Pour de vrai.',
-    title: 'Un réveil qui ne vous laisse pas faire la sieste.',
-    subtitle: "SnapWake ne s'éteint pas d'un simple appui — scannez un objet enregistré, résolvez des calculs ou enchaînez les défis jusqu'à ce que vous soyez vraiment debout.",
+    badge: 'Pour les réveils difficiles',
+    title: 'Le réveil qui vous aide à sortir du lit',
+    subtitle: 'Pour arrêter la sonnerie, montrez à la caméra un objet que vous avez enregistré, résolvez un calcul ou relevez plusieurs défis dans l’ordre.',
     cta: 'Télécharger SnapWake',
-    learnMore: 'Voir comment ça marche →',
+    learnMore: 'Voir comment fonctionne SnapWake →',
+    alarmAlt: 'Écran de création d’une alarme dans SnapWake',
+    verificationAlt: 'Écran de vérification d’un objet à l’aide de la caméra dans SnapWake',
   },
   features: {
-    title: 'Conçu pour ceux qui n’arrivent pas à se réveiller.',
+    title: 'Personnalisez votre réveil',
     items: [
       {
-        title: 'Défis photo',
-        body: 'Enregistrez un objet réel sous plusieurs angles, puis montrez-le à la caméra. Vérification 100 % sur l’appareil grâce à un modèle DINOv2 — vos photos ne quittent jamais le téléphone.',
+        title: 'Reconnaissance d’objets',
+        body: 'Photographiez un objet sous plusieurs angles pour l’enregistrer. Quand l’alarme sonne, présentez le même objet à la caméra. Votre téléphone reconnaît l’objet sans envoyer vos photos.',
       },
       {
-        title: 'Défis maths',
-        body: 'Des calculs aléatoires avec réponses à choix multiples pour forcer votre cerveau endormi à se réveiller.',
+        title: 'Défis de calcul',
+        body: 'Un calcul est généré au hasard. Pour relever le défi, choisissez la bonne réponse parmi celles proposées.',
       },
       {
-        title: 'Défis en chaîne',
-        body: 'Enchaînez les défis dans l’ordre — l’alarme continue de sonner tant que le dernier n’est pas terminé.',
+        title: 'Défis à enchaîner',
+        body: 'Choisissez plusieurs défis et définissez leur ordre. La sonnerie continue jusqu’à ce que vous les ayez tous relevés.',
       },
       {
-        title: 'Code de sécurité',
-        body: 'Un code PIN optionnel de 4 à 8 chiffres protège l’annulation d’urgence, débloquée après des échecs ou un temps de scan.',
+        title: 'Code PIN pour l’arrêt d’urgence',
+        body: 'Vous pouvez protéger l’arrêt d’urgence par un code PIN de 4 à 8 chiffres. L’option apparaît après plusieurs tentatives infructueuses ou lorsque le délai de vérification de l’objet expire.',
       },
       {
         title: 'Sons et vibrations',
-        body: 'Sonneries intégrées, import audio personnalisé avec rognage, motifs de vibration sur mesure et fondu à l’allumage.',
+        body: 'Choisissez une sonnerie intégrée ou importez un fichier audio pour en sélectionner un extrait. Personnalisez les vibrations et faites monter progressivement le volume de la sonnerie.',
       },
       {
-        title: 'Fiable et privé',
-        body: 'Alarmes exactes sur Android, AlarmKit sur iOS 26+, reprise après redémarrage et conception 100 % locale — pas de compte, pas de serveur.',
+        title: 'Programmation et confidentialité',
+        body: 'SnapWake programme les alarmes à l’heure exacte sur Android et utilise AlarmKit à partir d’iOS 26. Les alarmes programmées sont rétablies après un redémarrage. L’application fonctionne directement sur votre appareil, sans compte ni serveur.',
       },
     ],
   },
   gallery: {
-    title: 'Dans l’app',
+    title: 'Aperçu de l’application',
     items: [
-      'Toutes vos alarmes en un coup d’œil',
-      'Créez une alarme en quelques secondes',
-      'Enchaînez les défis dans l’ordre',
-      'Enregistrez un objet à prouver',
-      'Vérifié sur l’appareil — privé par design',
-      'Ajustez sons et vibrations',
+      'Consulter vos alarmes',
+      'Programmer une alarme',
+      'Choisir un défi',
+      'Enregistrer un objet',
+      'Vérifier un objet',
+      'Régler les sons et les vibrations',
     ],
   },
   download: {
     title: 'Télécharger SnapWake',
-    subtitle: 'Gratuit pour un usage personnel. Téléchargez la dernière version pour votre plateforme.',
-    androidSub: 'APK · choisissez votre build',
-    iosSub: 'IPA · sideload / AltStore',
+    subtitle: 'SnapWake est gratuit pour un usage personnel.',
+    androidSub: 'APK · choisissez le fichier adapté à votre appareil',
+    iosSub: 'IPA · installation manuelle (par exemple avec AltStore)',
+    universal: 'Universel',
     cta: 'Télécharger →',
     allReleases: 'Voir toutes les versions sur GitHub →',
   },
   footer: {
     rights: 'Tous droits réservés.',
-    releases: 'Versions GitHub',
+    releases: 'Versions sur GitHub',
   },
 };
 
