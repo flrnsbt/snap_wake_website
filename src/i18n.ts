@@ -106,7 +106,7 @@ const fr: typeof en = {
   demo: {
     nav: 'Démo',
     title: 'Essayez SnapWake',
-    body: 'Explorez l\'application et essayez les défis du réveil dans votre navigateur.',
+    body: 'Explorez et testez l\'application dans votre navigateur.',
     open: 'Ouvrir la démo dans un nouvel onglet ↗',
     unavailable: 'La démo n\'a pas pu être chargée ici. Vous pouvez toujours l\'ouvrir dans un nouvel onglet.',
     frameTitle: 'Démo interactive de SnapWake',

@@ -8,7 +8,7 @@ import pickChallengeShot from './assets/screenshots/pick_challenge_screen.webp';
 import scanObjectShot from './assets/screenshots/scan_object_screen.webp';
 import verifyShot from './assets/screenshots/verify_scan_object_screen.webp';
 import settingsShot from './assets/screenshots/settings_screen.webp';
-import { APP_DEMO_URL, iframeRef, listenDemoAppReady } from './demo';
+import { APP_DEMO_URL, iframeRef, listenDemoAppReady, updateDemoAppLocale } from './demo';
 
 const shots = [overviewShot, newAlarmShot, pickChallengeShot, scanObjectShot, verifyShot, settingsShot];
 
@@ -100,6 +100,11 @@ function LangSwitcher({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => v
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(detectLang);
+  const [demoSrc] = useState(() => {
+    if (!APP_DEMO_URL) return '';
+    const initial = detectLang();
+    return `${APP_DEMO_URL}${APP_DEMO_URL.includes('?') ? '&' : '?'}lang=${initial}`;
+  });
   const t = dicts[lang];
 
   const [step, setStep] = useState(0);
@@ -117,7 +122,7 @@ export default function App() {
 
   useEffect(() => {
     if (!APP_DEMO_URL || demoFailed) return;
-    demoTimerRef.current = window.setTimeout(() => setDemoFailed(true), 10000);
+    demoTimerRef.current = window.setTimeout(() => setDemoFailed(true), 15000);
     return () => window.clearTimeout(demoTimerRef.current);
   }, [demoFailed]);
 
@@ -126,6 +131,7 @@ export default function App() {
       if (ready) {
         window.clearTimeout(demoTimerRef.current);
         setDemoFailed(false);
+        updateDemoAppLocale(lang);
       }
     });
   });
@@ -290,7 +296,7 @@ export default function App() {
                 </div>
               ) : (
                 <iframe
-                  src={`${APP_DEMO_URL}${APP_DEMO_URL.includes('?') ? '&' : '?'}lang=${lang}`}
+                  src={demoSrc}
                   ref={iframeRef}
                   title={t.demo.frameTitle}
                   loading="eager"
