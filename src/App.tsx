@@ -13,6 +13,8 @@ const shots = [overviewShot, newAlarmShot, pickChallengeShot, scanObjectShot, ve
 
 const releasesUrl = import.meta.env.VITE_RELEASES_URL ?? '#';
 const demoUrl = import.meta.env.VITE_DEMO_APP_URL;
+const demoOrigin = demoUrl ? new URL(demoUrl).origin : null;
+const demoReadyMessage = 'snapwake:ready';
 const kofiUrl = import.meta.env.VITE_KOFI_URL;
 const githubSponsorsUrl = import.meta.env.VITE_GITHUB_SPONSORS_URL;
 
@@ -102,14 +104,15 @@ function LangSwitcher({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => v
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(detectLang);
-  const [demoFailed, setDemoFailed] = useState(false);
   const t = dicts[lang];
 
   const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
   const [instant, setInstant] = useState(false);
   const [stepPx, setStepPx] = useState(0);
+  const [demoFailed, setDemoFailed] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
+  const demoTimerRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -117,13 +120,25 @@ export default function App() {
   }, [lang, t.hero.title]);
 
   useEffect(() => {
+    if (!demoUrl || demoFailed) return;
+    demoTimerRef.current = window.setTimeout(() => setDemoFailed(true), 10000);
+    return () => window.clearTimeout(demoTimerRef.current);
+  }, [demoUrl, lang, demoFailed]);
+
+  useEffect(() => {
     if (!demoUrl) return;
-    let cancelled = false;
-    fetch(demoUrl, { mode: 'no-cors', cache: 'no-store' })
-      .then(() => { if (cancelled) setDemoFailed(false); })
-      .catch(() => { if (!cancelled) setDemoFailed(true); });
-    return () => { cancelled = true; };
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== demoOrigin || event.data !== demoReadyMessage) return;
+      window.clearTimeout(demoTimerRef.current);
+      setDemoFailed(false);
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
   }, [demoUrl]);
+
+  useEffect(() => {
+    setDemoFailed(false);
+  }, [lang]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -272,20 +287,29 @@ export default function App() {
               </a>
             </div>
             <PhoneFrame className="mx-auto w-full max-w-[25rem]">
-              <iframe
-                src={`${demoUrl}${demoUrl.includes('?') ? '&' : '?'}lang=${lang}`}
-                title={t.demo.frameTitle}
-                loading="eager"
-                onError={() => setDemoFailed(true)}
-                className="block h-[clamp(28rem,85svh,43rem)] w-full border-0"
-              />
+              {demoFailed ? (
+                <div className="flex h-[clamp(28rem,85svh,43rem)] flex-col items-center justify-center gap-4 px-6 text-center text-sm text-neutral-400">
+                  <p>{t.demo.unavailable}</p>
+                  <a href={demoUrl} target="_blank" rel="noreferrer" className="font-semibold text-brand underline-offset-4 hover:underline">
+                    {t.demo.open}
+                  </a>
+                </div>
+              ) : (
+                <iframe
+                  src={`${demoUrl}${demoUrl.includes('?') ? '&' : '?'}lang=${lang}`}
+                  title={t.demo.frameTitle}
+                  loading="eager"
+                  onError={() => setDemoFailed(true)}
+                  className="block h-[clamp(28rem,85svh,43rem)] w-full border-0"
+                />
+              )}
             </PhoneFrame>
           </div>
         </section>
       )}
 
       {/* Screenshots */}
-      {(!demoUrl) && (
+      {(!demoUrl || demoFailed) && (
       <section className="overflow-hidden px-6 py-6">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">

@@ -25,6 +25,7 @@ const en = {
     title: 'Try SnapWake',
     body: 'Explore the app and try its alarm challenges in your browser.',
     open: 'Open demo in a new tab ↗',
+    unavailable: 'The demo could not be loaded here. You can still open it in a new tab.',
     frameTitle: 'Interactive SnapWake demo',
   },
   features: {
@@ -103,8 +104,9 @@ const fr: typeof en = {
   demo: {
     nav: 'Démo',
     title: 'Essayez SnapWake',
-    body: 'Explorez l’application et essayez les défis du réveil dans votre navigateur.',
+    body: 'Explorez l\'application et essayez les défis du réveil dans votre navigateur.',
     open: 'Ouvrir la démo dans un nouvel onglet ↗',
+    unavailable: 'La démo n\'a pas pu être chargée ici. Vous pouvez toujours l\'ouvrir dans un nouvel onglet.',
     frameTitle: 'Démo interactive de SnapWake',
   },
   features: {
@@ -180,4 +182,8 @@ export function applyLang(lang: Lang) {
   const url = new URL(window.location.href);
   url.searchParams.set('lang', lang);
   window.history.replaceState(null, '', url);
+  window.postMessage({
+    'type': 'snapwake:set-locale',
+    'languageCode': lang
+  }, import.meta.env.VITE_DEMO_APP_URL);
 }
