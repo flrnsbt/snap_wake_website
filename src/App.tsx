@@ -285,7 +285,7 @@ export default function App() {
       )}
 
       {/* Screenshots */}
-      {(!demoUrl || demoFailed) && (
+      {(!demoUrl) && (
       <section className="overflow-hidden px-6 py-6">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
