@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Apple, Calculator, FolderGit2, KeyRound, ListOrdered, ScanLine, ShieldCheck, Smartphone, Volume2, type LucideIcon } from 'lucide-react';
+import { Apple, Calculator, Coffee, FolderGit2, Heart, KeyRound, ListOrdered, ScanLine, ShieldCheck, Smartphone, Volume2, type LucideIcon } from 'lucide-react';
 import { LANGS, applyLang, detectLang, dicts, type Lang } from './i18n';
 import icon from './assets/icon.webp';
 import overviewShot from './assets/screenshots/overview_screen_no_alarms.webp';
@@ -12,6 +12,8 @@ import settingsShot from './assets/screenshots/settings_screen.webp';
 const shots = [overviewShot, newAlarmShot, pickChallengeShot, scanObjectShot, verifyShot, settingsShot];
 
 const releasesUrl = import.meta.env.VITE_RELEASES_URL ?? '#';
+const kofiUrl = import.meta.env.VITE_KOFI_URL;
+const githubSponsorsUrl = import.meta.env.VITE_GITHUB_SPONSORS_URL;
 
 const downloads: { label: string; subKey: 'androidSub' | 'iosSub'; href?: string; icon: LucideIcon; variants?: { label: string; href: string }[] }[] = [
   {
@@ -36,7 +38,7 @@ const downloads: { label: string; subKey: 'androidSub' | 'iosSub'; href?: string
 
 const featureIcons: LucideIcon[] = [ScanLine, Calculator, ListOrdered, KeyRound, Volume2, ShieldCheck];
 
-function DownloadButton({ href, children, primary }: { href?: string; children: React.ReactNode; primary?: boolean }) {
+function LinkButton({ href, children, primary }: { href: string; children: React.ReactNode; primary?: boolean }) {
   if (!href) return null;
   return (
     <a
@@ -44,7 +46,7 @@ function DownloadButton({ href, children, primary }: { href?: string; children: 
       className={
         primary
           ? 'inline-flex items-center justify-center rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-neutral-950 transition hover:bg-brand-light'
-          : 'inline-flex items-center justify-center rounded-xl border border-neutral-700 px-6 py-3 text-sm font-semibold text-neutral-100 transition hover:border-brand hover:text-brand'
+          : 'inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 px-6 py-3 text-sm font-semibold text-neutral-100 transition hover:border-brand hover:text-brand'
       }
     >
       {children}
@@ -185,9 +187,9 @@ export default function App() {
             {t.hero.subtitle}
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <DownloadButton href="#download" primary>
+            <LinkButton href="#download" primary>
               {t.hero.cta}
-            </DownloadButton>
+            </LinkButton>
             <a
               href="#features"
               className="text-sm font-semibold text-neutral-400 underline-offset-4 hover:text-neutral-100 hover:underline"
@@ -319,6 +321,24 @@ export default function App() {
           </a>
         </div>
       </section>
+
+      {(kofiUrl || githubSponsorsUrl) && (
+        <section aria-labelledby="support-title" className="px-6 pt-6 pb-12 text-center">
+          <h2 id="support-title" className="text-2xl font-bold tracking-tight">
+            {t.support.title}
+          </h2>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <LinkButton href={kofiUrl}>
+              <Coffee className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Ko-fi
+            </LinkButton>
+            <LinkButton href={githubSponsorsUrl}>
+              <Heart className="h-4 w-4 shrink-0" aria-hidden="true" />
+              GitHub Sponsors
+            </LinkButton>
+          </div>
+        </section>
+      )}
 
       {/* Footer */}
       <footer className="border-t border-neutral-800/60 px-6 py-10">

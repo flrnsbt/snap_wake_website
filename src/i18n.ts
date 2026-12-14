@@ -69,6 +69,9 @@ const en = {
     cta: 'Download →',
     allReleases: 'View all releases on GitHub →',
   },
+  support: {
+    title: 'Support SnapWake',
+  },
   footer: {
     rights: 'All rights reserved.',
     releases: 'Releases on GitHub',
@@ -138,6 +141,9 @@ const fr: typeof en = {
     universal: 'Universel',
     cta: 'Télécharger →',
     allReleases: 'Voir toutes les versions sur GitHub →',
+  },
+  support: {
+    title: 'Soutenir SnapWake',
   },
   footer: {
     rights: 'Tous droits réservés.',
