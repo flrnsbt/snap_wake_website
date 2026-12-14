@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://snapwake.pages.dev/sitemap.xml
+
+Content-Signal: search=yes, train=yes

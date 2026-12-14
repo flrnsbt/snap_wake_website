@@ -82,23 +82,23 @@ const fr: typeof en = {
   nav: {
     features: 'Fonctionnalités',
     download: 'Télécharger',
-    getApp: 'Télécharger l’app',
+    getApp: 'Télécharger l\'app',
   },
   hero: {
     badge: 'Pour les réveils difficiles',
     title: 'Le réveil qui vous aide à sortir du lit',
-    subtitle: 'Pour arrêter la sonnerie, montrez à la caméra un objet que vous avez enregistré, résolvez un calcul ou relevez plusieurs défis dans l’ordre.',
+    subtitle: 'Pour arrêter la sonnerie, montrez à la caméra un objet que vous avez enregistré, résolvez un calcul ou relevez plusieurs défis dans l\'ordre.',
     cta: 'Télécharger SnapWake',
     learnMore: 'Voir comment fonctionne SnapWake →',
-    alarmAlt: 'Écran de création d’une alarme dans SnapWake',
-    verificationAlt: 'Écran de vérification d’un objet à l’aide de la caméra dans SnapWake',
+    alarmAlt: 'Écran de création d\'une alarme dans SnapWake',
+    verificationAlt: 'Écran de vérification d\'un objet à l\'aide de la caméra dans SnapWake',
   },
   features: {
     title: 'Personnalisez votre réveil',
     items: [
       {
-        title: 'Reconnaissance d’objets',
-        body: 'Photographiez un objet sous plusieurs angles pour l’enregistrer. Quand l’alarme sonne, présentez le même objet à la caméra. Votre téléphone reconnaît l’objet sans envoyer vos photos.',
+        title: 'Reconnaissance d\'objets',
+        body: 'Photographiez un objet sous plusieurs angles pour l\'enregistrer. Quand l\'alarme sonne, présentez le même objet à la caméra. Votre téléphone reconnaît l\'objet sans envoyer vos photos.',
       },
       {
         title: 'Calculs Mathématiques',
@@ -106,11 +106,11 @@ const fr: typeof en = {
       },
       {
         title: 'Défis à enchaîner',
-        body: 'Choisissez plusieurs défis et définissez leur ordre. La sonnerie continue jusqu’à ce que vous les ayez tous relevés.',
+        body: 'Choisissez plusieurs défis et définissez leur ordre. La sonnerie continue jusqu\'à ce que vous les ayez tous relevés.',
       },
       {
         title: 'Open source, gratuit et sans publicité',
-        body: 'SnapWake est entièrement gratuit et respecte votre vie privée. L’application fonctionne sur votre appareil, sans publicité, sans compte et sans serveur.',
+        body: 'SnapWake est entièrement gratuit et respecte votre vie privée. L\'application fonctionne sur votre appareil, sans publicité, sans compte et sans serveur.',
       },
       {
         title: 'Sons et vibrations',
@@ -118,12 +118,12 @@ const fr: typeof en = {
       },
       {
         title: 'Programmation des alarmes',
-        body: 'SnapWake programme les alarmes à l’heure exacte sur Android et utilise AlarmKit à partir d’iOS 26. Les alarmes programmées sont rétablies après un redémarrage.',
+        body: 'SnapWake programme les alarmes à l\'heure exacte sur Android et utilise AlarmKit à partir d\'iOS 26. Les alarmes programmées sont rétablies après un redémarrage.',
       },
     ],
   },
   gallery: {
-    title: 'Aperçu de l’application',
+    title: 'Aperçu de l\'application',
     items: [
       'Consulter vos alarmes',
       'Programmer une alarme',
