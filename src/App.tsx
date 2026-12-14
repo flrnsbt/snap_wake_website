@@ -12,6 +12,7 @@ import settingsShot from './assets/screenshots/settings_screen.webp';
 const shots = [overviewShot, newAlarmShot, pickChallengeShot, scanObjectShot, verifyShot, settingsShot];
 
 const releasesUrl = import.meta.env.VITE_RELEASES_URL ?? '#';
+const demoUrl = import.meta.env.VITE_DEMO_APP_URL;
 const kofiUrl = import.meta.env.VITE_KOFI_URL;
 const githubSponsorsUrl = import.meta.env.VITE_GITHUB_SPONSORS_URL;
 
@@ -54,7 +55,7 @@ function LinkButton({ href, children, primary }: { href: string; children: React
   );
 }
 
-function PhoneFrame({ src, alt, className = '', loading = 'lazy' }: { src: string; alt: string; className?: string; loading?: 'lazy' | 'eager' }) {
+function PhoneFrame({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`relative rounded-[2.25rem] border border-neutral-600 bg-neutral-800 p-2.5 shadow-2xl shadow-black/60 ${className}`}>
       <div className="absolute -left-[3px] top-[18%] h-6 w-[3px] rounded-full bg-neutral-600" />
@@ -62,9 +63,17 @@ function PhoneFrame({ src, alt, className = '', loading = 'lazy' }: { src: strin
       <div className="absolute -left-[3px] top-[38%] h-10 w-[3px] rounded-full bg-neutral-600" />
       <div className="absolute -right-[3px] top-[28%] h-14 w-[3px] rounded-full bg-neutral-600" />
       <div className="relative overflow-hidden rounded-[1.1rem] bg-black">
-        <img src={src} alt={alt} loading={loading} decoding="async" className="aspect-[750/1334] w-full object-cover object-top" />
+        {children}
       </div>
     </div>
+  );
+}
+
+function PhoneScreenshot({ src, alt, className, loading = 'lazy' }: { src: string; alt: string; className?: string; loading?: 'lazy' | 'eager' }) {
+  return (
+    <PhoneFrame className={className}>
+      <img src={src} alt={alt} loading={loading} decoding="async" className="aspect-[750/1334] w-full object-cover object-top" />
+    </PhoneFrame>
   );
 }
 
@@ -157,6 +166,7 @@ export default function App() {
           </a>
           <div className="hidden items-center gap-8 text-sm text-neutral-400 md:flex">
             <a href="#features" className="transition hover:text-neutral-100">{t.nav.features}</a>
+            {demoUrl && <a href="#demo" className="transition hover:text-neutral-100">{t.demo.nav}</a>}
             <a href="#download" className="transition hover:text-neutral-100">{t.nav.download}</a>
           </div>
           <div className="flex items-center gap-3">
@@ -190,6 +200,7 @@ export default function App() {
             <LinkButton href="#download" primary>
               {t.hero.cta}
             </LinkButton>
+            {demoUrl && <LinkButton href="#demo">{t.demo.title}</LinkButton>}
             <a
               href="#features"
               className="text-sm font-semibold text-neutral-400 underline-offset-4 hover:text-neutral-100 hover:underline"
@@ -198,13 +209,13 @@ export default function App() {
             </a>
           </div>
           <div className="relative mx-auto mt-16 flex max-w-md items-end justify-center">
-            <PhoneFrame
+            <PhoneScreenshot
               src={newAlarmShot}
               alt={t.hero.alarmAlt}
               loading="eager"
               className="w-36 -rotate-6 sm:w-44"
             />
-            <PhoneFrame
+            <PhoneScreenshot
               src={verifyShot}
               alt={t.hero.verificationAlt}
               loading="eager"
@@ -213,6 +224,28 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {demoUrl && (
+        <section id="demo" aria-labelledby="demo-title" className="scroll-mt-20 px-6 pb-12">
+          <div className="mx-auto grid max-w-4xl items-center gap-8 rounded-3xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-8 md:grid-cols-[1fr_minmax(0,25rem)] md:gap-10">
+            <div className="px-2 pt-4 text-center md:px-0 md:pt-0 md:text-left">
+              <h2 id="demo-title" className="text-3xl font-bold tracking-tight sm:text-4xl">{t.demo.title}</h2>
+              <p className="mt-4 text-neutral-400">{t.demo.body}</p>
+              <a href={demoUrl} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm font-semibold text-brand underline-offset-4 hover:underline">
+                {t.demo.open}
+              </a>
+            </div>
+            <PhoneFrame className="mx-auto w-full max-w-[25rem]">
+              <iframe
+                src={demoUrl}
+                title={t.demo.frameTitle}
+                loading="eager"
+                className="block h-[clamp(28rem,85svh,43rem)] w-full border-0"
+              />
+            </PhoneFrame>
+          </div>
+        </section>
+      )}
 
       {/* Features */}
       <section id="features" className="px-6 py-8">
@@ -263,7 +296,7 @@ export default function App() {
                 onMouseLeave={() => setPaused(false)}
                 className="w-36 shrink-0 transition-transform duration-500 hover:scale-105 sm:w-44"
               >
-                <PhoneFrame src={src} alt={t.gallery.items[i % shots.length]} />
+                <PhoneScreenshot src={src} alt={t.gallery.items[i % shots.length]} />
                 <figcaption className="mt-3 min-h-8 text-center text-xs leading-relaxed text-neutral-500">
                   {t.gallery.items[i % shots.length]}
                 </figcaption>

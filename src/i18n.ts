@@ -20,6 +20,13 @@ const en = {
     alarmAlt: 'SnapWake screen for setting a new alarm',
     verificationAlt: 'SnapWake screen verifying an object with the camera',
   },
+  demo: {
+    nav: 'Demo',
+    title: 'Try SnapWake',
+    body: 'Explore the app and try its alarm challenges in your browser.',
+    open: 'Open demo in a new tab ↗',
+    frameTitle: 'Interactive SnapWake demo',
+  },
   features: {
     title: 'Set up an alarm that works for you',
     items: [
@@ -92,6 +99,13 @@ const fr: typeof en = {
     learnMore: 'Voir comment fonctionne SnapWake →',
     alarmAlt: 'Écran de création d\'une alarme dans SnapWake',
     verificationAlt: 'Écran de vérification d\'un objet à l\'aide de la caméra dans SnapWake',
+  },
+  demo: {
+    nav: 'Démo',
+    title: 'Essayez SnapWake',
+    body: 'Explorez l’application et essayez les défis du réveil dans votre navigateur.',
+    open: 'Ouvrir la démo dans un nouvel onglet ↗',
+    frameTitle: 'Démo interactive de SnapWake',
   },
   features: {
     title: 'Personnalisez votre réveil',
